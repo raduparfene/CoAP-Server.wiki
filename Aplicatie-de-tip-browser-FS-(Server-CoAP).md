@@ -40,5 +40,6 @@ CoAP defineste 4 moduri de securitate:
 - PreSharedKey (DTLS on) - lista cu chei pre-partajate - fiecare cheie are o lista care contine nodurile ce pot fi utilizate pentru a comunica
 - RawPublicKey (DTLS on) - device-ul foloseste o pereche de chei asimetrica fara certificat (validat in afara benzii)
 - Certificat (DTLS on) - device-ul foloseste certificat X.509 pentru validare
+
 Desi exista metode pentru securitate, in practica aceste prevederi nu sunt implementate, deci pot exista atacuri de tip DDoS (Distributed Denial of Service)
 
