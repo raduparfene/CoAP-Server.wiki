@@ -1,7 +1,7 @@
 Wiki pentru Server CoAP!
 
 
-**CoAP**
+# **CoAP**
 
 CoAP (Constrained Application Protocol - 2014) este un protocol de comunicare destinat dispozitivelor sau canalelor de comunicare, carora li s-au impus anumite constrangeri. Este bazat pe client si server, clientul putand fi identificat ca un observator de resurse. CoAP este construit deasupra UDP (User Datagram Protocol - protocol de comunicare pentru a stabili conexiuni de mare viteza (low latency - aka lag)).
 
