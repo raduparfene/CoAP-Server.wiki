@@ -16,16 +16,15 @@ Functioneaza pe cele mai multe device-uri care suporta UDP.
  
 Orice alti Bytes de dupa header din pachet sunt considerati parte din body-ul mesajului. Lungimea mesajului din *corpului* din mesaj este implicata de lungimea datagramei. Cand este setata la UDP, intreg mesajul TREBUIE sa se potriveasca intr-o singura datagrama.
 
-VER - 2 bits - indica versiunea CoAP
-
-Type - 2 bits - descrie tipul mesajului datagreamei  pentru cele doua tipuri de context ale Cererii si Raspunsului
-	Cererea - 0 - Confirmabil - mesajul asteapta mesajul de confirmare
-		- 1 - Non-Confirmabil - mesaj care nu asteapta mesaj de confirmare
-	Raspuns - 2 - Confirmare - mesaj de tip raspuns care confirma un mesaj confirmabil (0)
-		- 3 - Resetare - mesaj care indica primirea unui mesaj, dar nu l-a putut procesa
-
-Lungime Token - 4 bits - lungimea token-ului (intre 0 si 8 Bytes).
-
-Cod Cerere/Raspuns - 8 bits: (Class - 0 1 2)(Code - 3 4 5 6 7). Cei mai semnificativi 3 biti formeaza un numar (clasa), iar ceilalti 5 biti comunica mai multe detalii despre Cerere/Raspuns.
+* VER - 2 bits - indica versiunea CoAP
+* Type - 2 bits - descrie tipul mesajului datagreamei  pentru cele doua tipuri de context ale Cererii si Raspunsului
+	* Cererea	
+		*  0 - Confirmabil - mesajul asteapta mesajul de confirmare
+		*  1 - Non-Confirmabil - mesaj care nu asteapta mesaj de confirmare
+	* Raspuns 
+		* 2 - Confirmare - mesaj de tip raspuns care confirma un mesaj confirmabil (0)
+		* 3 - Resetare - mesaj care indica primirea unui mesaj, dar nu l-a putut procesa
+* Lungime Token - 4 bits - lungimea token-ului (intre 0 si 8 Bytes).
+* Cod Cerere/Raspuns - 8 bits: (Class - 0 1 2)(Code - 3 4 5 6 7). Cei mai semnificativi 3 biti formeaza un numar (clasa), iar ceilalti 5 biti comunica mai multe detalii despre Cerere/Raspuns.
 ID Mesaj - 16 bits - pentru detectia mesajelor duplicate si a da match mesajelor de tip Confirmare/Resetare catre mesajele de tip Confirmabil/Non-Confirmabil.
-Token - field optional indicat de Lungime Token, ale carui valori sunt generate de client. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
+* Token - field optional indicat de Lungime Token, ale carui valori sunt generate de client. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
