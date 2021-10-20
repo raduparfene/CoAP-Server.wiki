@@ -1,1 +1,1 @@
-Wiki pentru CoAP Server
+Wiki pentru Co-AP Server
