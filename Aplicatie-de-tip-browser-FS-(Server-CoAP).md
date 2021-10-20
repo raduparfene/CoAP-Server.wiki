@@ -28,3 +28,17 @@ Orice alti Bytes de dupa header din pachet sunt considerati parte din body-ul me
 * Cod Cerere/Raspuns - 8 bits: (Class - 0 1 2)(Code - 3 4 5 6 7). Cei mai semnificativi 3 biti formeaza un numar (clasa), iar ceilalti 5 biti comunica mai multe detalii despre Cerere/Raspuns.
 ID Mesaj - 16 bits - pentru detectia mesajelor duplicate si a da match mesajelor de tip Confirmare/Resetare catre mesajele de tip Confirmabil/Non-Confirmabil.
 * Token - field optional indicat de Lungime Token, ale carui valori sunt generate de client. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
+
+
+# **Comunicare de grup CoAP**
+
+Este esentiala capacitatea de a aborda mai multe resurse CoAP ca grup, in loc de adresarea individuala. O solutie este existenta unui intermediar care grupeaza cererile clientilor si va trimite solicitari individuale grupului. 
+
+# **Securitate**
+CoAP defineste 4 moduri de securitate:
+- NoSec (DTLS off)
+- PreSharedKey (DTLS on) - lista cu chei pre-partajate - fiecare cheie are o lista care contine nodurile ce pot fi utilizate pentru a comunica
+- RawPublicKey (DTLS on) - device-ul foloseste o pereche de chei asimetrica fara certificat (validat in afara benzii)
+- Certificat (DTLS on) - device-ul foloseste certificat X.509 pentru validare
+Desi exista metode pentru securitate, in practica aceste prevederi nu sunt implementate, deci pot exista atacuri de tip DDoS (Distributed Denial of Service)
+
