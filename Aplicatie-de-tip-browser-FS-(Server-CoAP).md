@@ -49,7 +49,5 @@ Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gaz
 
 # **Bibliografie**
 https://aniotodyssey.com/2021/06/12/creating-a-simple-coap-server-with-python/
-
 https://www.linkedin.com/pulse/implementation-coap-iot-proto-aashish-pandey
-
 https://en.wikipedia.org/wiki/Constrained_Application_Protocol
