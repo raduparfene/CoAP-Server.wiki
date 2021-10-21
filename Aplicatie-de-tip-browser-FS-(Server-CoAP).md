@@ -15,7 +15,7 @@ Functioneaza pe cele mai multe device-uri care suporta UDP.
 - Capabilitati proxy si cache
 
 # **Functionalitate CoAP**
-Similar lui HTTP pentru dispozitive restrictionate, permit echipamentelor (senzori, actuatori, switch-uri etc.) sa comunice pe IoT (Internet of Things). Aceste echipamente sunt controlate prin transmiterea datelor ca parte din sistem.
+Similar lui HTTP pentru dispozitive restrictionate, permit echipamentelor (senzori, actuatori, switch-uri etc.) sa comunice pe IoT (Internet of Things). Aceste echipamente sunt controlate prin transmiterea datelor ca parte din sistem. Fiind asemanator cu Hypertext Transfer Protocol (HTTP), CoAP se bazeaza pe modelul REST. Acest model permite serverelor sa faca resurse disponibile sub o adresa URL, iar clientii acceseaza aceste resurse flosind metode precum GET, PUT, POST si DELETE.  
 
 Caracteristicile CoAP permit dispozitivelor precum satelitii orbitanti sa functioneze in mod fiabil de la distante considerabil de mari si sa-si mentina comunicarea la distanta. CoAP dispune de retele cu miliarde de noduri.
 
