@@ -42,6 +42,7 @@ Orice alti Bytes de dupa header din pachet sunt considerati parte din body-ul me
 * Message ID - 16 bits - pentru detectia mesajelor duplicate si a da match mesajelor de tip Acknowledgement/Reset catre mesajele de tip Confirmable/Non-Confirmable.
 * Token - 0 - 64 bits - field optional pus dupa Header, indicat de Lungime Token, ale carui valori sunt generate de client. Coreleaza Requests si Responses. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
 * Options - dupa Header si Token, pot urma 0 sau mai multe optiuni. O optiune poate fi urmata de sfarsitul mesajului, de alta optiune sau de Payload Marker si de Payload.
+* Payload - dupa toate campurile precendente, fie optionale, fie mandatorii, urmeaza mesajul propriu-zis.
 
 # **Comunicare de grup CoAP**
 Este esentiala capacitatea de a aborda mai multe resurse CoAP ca grup, in loc de adresarea individuala. O solutie este existenta unui intermediar care grupeaza cererile clientilor si va trimite solicitari individuale grupului. 
@@ -51,7 +52,7 @@ CoAP defineste 4 moduri de securitate:
 - NoSec (DTLS off)
 - PreSharedKey (DTLS on) - lista cu chei pre-partajate - fiecare cheie are o lista care contine nodurile ce pot fi utilizate pentru a comunica
 - RawPublicKey (DTLS on) - device-ul foloseste o pereche de chei asimetrica fara certificat (validat in afara benzii)
-- Certificat (DTLS on) - device-ul foloseste certificat X.509 pentru validare
+- Certificate (DTLS on) - device-ul foloseste certificat X.509 pentru validare
 
 Desi exista metode pentru securitate, in practica aceste prevederi nu sunt implementate, deci pot exista atacuri de tip DDoS (Distributed Denial of Service)
 
