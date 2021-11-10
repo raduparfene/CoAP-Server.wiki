@@ -29,18 +29,19 @@ Formatul mesajului
 
 Orice alti Bytes de dupa header din pachet sunt considerati parte din body-ul mesajului. Lungimea mesajului din *corpul* din mesaj este implicata de lungimea datagramei. Cand este setata la UDP, intreg mesajul TREBUIE sa se potriveasca intr-o singura datagrama.
 
-* VER - 2 bits - indica versiunea CoAP
-* Type - 2 bits - descrie tipul mesajului datagreamei  pentru cele doua tipuri de context ale Cererii si Raspunsului
-	* Cererea	
-		*  0 - Confirmabil - mesajul asteapta mesajul de confirmare
-		*  1 - Non-Confirmabil - mesaj care nu asteapta mesaj de confirmare
-	* Raspuns 
-		* 2 - Confirmare - mesaj de tip raspuns care confirma un mesaj confirmabil (0)
-		* 3 - Resetare - mesaj care indica primirea unui mesaj, dar nu l-a putut procesa
-* Lungime Token - 4 bits - lungimea token-ului (intre 0 si 8 Bytes).
-* Cod Cerere/Raspuns - 8 bits: (Class - 0 1 2)(Code - 3 4 5 6 7). Cei mai semnificativi 3 biti formeaza un numar (clasa), iar ceilalti 5 biti comunica mai multe detalii despre Cerere/Raspuns.
-ID Mesaj - 16 bits - pentru detectia mesajelor duplicate si a da match mesajelor de tip Confirmare/Resetare catre mesajele de tip Confirmabil/Non-Confirmabil.
-* Token - field optional indicat de Lungime Token, ale carui valori sunt generate de client. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
+* VER - 2 bits - indica versiunea CoAP. TREBUIE setat pe 1 (01 binar), celelalte sunt pentru versiunile viitoare. Mesajele cu versiune necunoscuta TREBUIE ignorate silentios.
+* Type - 2 bits - descrie tipul mesajului pentru cele doua tipuri de context ale Cererii si Raspunsului
+	* Cererea (Request)
+		*  Confirmable (0) - mesajul asteapta mesajul de confirmare
+		*  Non-Confirmabil (1) - mesaj care nu asteapta mesaj de confirmare
+	* Raspuns (Response)
+		* Acknowledgement (2) - mesaj de tip raspuns care confirma un mesaj confirmabil (0)
+		* Reset (3) - mesaj care indica primirea unui mesaj, dar nu l-a putut procesa
+* Token Length - 4 bits - lungimea token-ului variabil in lungime (VLT - intre 0 si 8 Bytes). Lungimile 9-15 sunt rezervate SI NU TREBUIE trimise, dar TREBUIE procesate ca eroare de formatare mesaj.
+* Code - 8 bits: (Class - 0 1 2)(Code - 3 4 5 6 7). Cei mai semnificativi 3 biti formeaza un numar (clasa), iar ceilalti 5 biti comunica mai multe detalii despre Cerere/Raspuns. Este de tip "c.dd", unde 'c' este o cifra intre 0-7, iar "dd" sunt doua cifre de la 00-31. Clasa poate indica: (0) - request, (2) success response, (4) client error response, (5) server error response, restul fiind rezervate. 0.00 indica Empty message.
+* Message ID - 16 bits - pentru detectia mesajelor duplicate si a da match mesajelor de tip Acknowledgement/Reset catre mesajele de tip Confirmable/Non-Confirmable.
+* Token - 0 - 64 bits - field optional pus dupa Header, indicat de Lungime Token, ale carui valori sunt generate de client. Coreleaza Requests si Responses. Server-ul trebuie sa dea echo fiecarei valori a Token-ului fara modificari inapoi la client. Este destinat utilizarii ca identificator local client pentru a oferi contexte suplimentare unor tranzactii concurente.
+* Options - dupa Header si Token, pot urma 0 sau mai multe optiuni. O optiune poate fi urmata de sfarsitul mesajului, de alta optiune sau de Payload Marker si de Payload.
 
 # **Comunicare de grup CoAP**
 Este esentiala capacitatea de a aborda mai multe resurse CoAP ca grup, in loc de adresarea individuala. O solutie este existenta unui intermediar care grupeaza cererile clientilor si va trimite solicitari individuale grupului. 
@@ -66,3 +67,5 @@ https://www.linkedin.com/pulse/implementation-coap-iot-proto-aashish-pandey
 https://en.wikipedia.org/wiki/Constrained_Application_Protocol
 
 https://radiocrafts.com/technologies/coap-constrained-application-protocol/
+
+https://datatracker.ietf.org/doc/html/rfc7252
