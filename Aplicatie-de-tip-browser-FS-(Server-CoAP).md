@@ -66,7 +66,7 @@ In aplicatia noastra ne propunem sa suportam urmatoarele operatii:
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
 * _rename_ - Redenumeste fisierul sau directorul
 * _newDir_ - Creeaza un director nou
-* _newFile_ - Creaza un fier nou
+* _newFile_ - Creeaza un fier nou
 
 # **Bibliografie**
 
