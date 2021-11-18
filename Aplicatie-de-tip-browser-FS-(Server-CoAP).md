@@ -60,13 +60,13 @@ Desi exista metode pentru securitate, in practica aceste prevederi nu sunt imple
 Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gazduieste (host) sau gestioneaza resursele (fisiere, lumina, foldere, alarme, stari). Fiecarei resurse ii sunt furnizate un punct final unic de adresa CoAP si un API definit, asa incat clientii CoAP sa poata interactiona cu acele resurse.
 
 # **Implementare FS**
-In acest proiect vom folosi un format de tip JavaScript Object Notation (JSON). Acesta este un este un format de text pentru serializarea datelor structurate si definește un mic set de reguli de formatare pentru reprezentarea portabilă a structurilor date. Prin formatul JASON se vor trimite cereri catre server, iar acesta le va prealua si le va prelucra. 
+In acest proiect vom folosi un format de tip JavaScript Object Notation (JSON). Acesta este un este un format de text pentru serializarea datelor structurate si definește un mic set de reguli de formatare pentru reprezentarea portabilă a structurilor date. Prin formatul JASON se vor trimite cereri catre server, iar acesta le va prelua si le va prelucra. 
 In aplicatia noastra ne propunem sa suportam urmatoarele operatii:
 * _ls_ - Listeaza fisierele din directorul curent
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
 * _rename_ - Redenumeste fisierul sau directorul
 * _newDir_ - Creaza un director nou
-* _newFile_ - Creaza un fier nou
+* _newFile_ - Creaza un fisier nou
 
 # **Bibliografie**
 
