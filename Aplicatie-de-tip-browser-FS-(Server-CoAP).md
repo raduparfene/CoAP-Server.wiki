@@ -59,6 +59,9 @@ Desi exista metode pentru securitate, in practica aceste prevederi nu sunt imple
 # **CoAP Server**
 Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gazduieste (host) sau gestioneaza resursele (fisiere, lumina, foldere, alarme, stari). Fiecarei resurse ii sunt furnizate un punct final unic de adresa CoAP si un API definit, asa incat clientii CoAP sa poata interactiona cu acele resurse.
 
+# **Implementare FS**
+In acest proiect vom folosi un format de tip JavaScript Object Notation (JSON). Acesta este un este un format de text pentru serializarea datelor structurate si definește un mic set de reguli de formatare pentru reprezentarea portabilă a structurilor date. Prin formatul JASON se vor trimite cereri catre server, iar acesta le va prealua si le va prelucra. 
+
 # **Bibliografie**
 
 https://aniotodyssey.com/2021/06/12/creating-a-simple-coap-server-with-python/
