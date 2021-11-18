@@ -61,6 +61,12 @@ Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gaz
 
 # **Implementare FS**
 In acest proiect vom folosi un format de tip JavaScript Object Notation (JSON). Acesta este un este un format de text pentru serializarea datelor structurate si definește un mic set de reguli de formatare pentru reprezentarea portabilă a structurilor date. Prin formatul JASON se vor trimite cereri catre server, iar acesta le va prealua si le va prelucra. 
+In aplicatia noastra ne propunem sa suportam urmatoarele operatii:
+* _ls_
+* _cwd_
+* _rename_
+* _newDir_
+* _newFile_
 
 # **Bibliografie**
 
