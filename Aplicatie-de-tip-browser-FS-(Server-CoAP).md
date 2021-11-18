@@ -60,6 +60,13 @@ Desi exista metode pentru securitate, in practica aceste prevederi nu sunt imple
 Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gazduieste (host) sau gestioneaza resursele (fisiere, lumina, foldere, alarme, stari). Fiecarei resurse ii sunt furnizate un punct final unic de adresa CoAP si un API definit, asa incat clientii CoAP sa poata interactiona cu acele resurse.
 
 # **Implementare FS**
+In aplicatia Server ne propunem sa suportam urmatoarele operatii cu fisierele:
+* _ls_ - Listeaza fisierele din directorul curent
+* _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
+* _rename_ - Redenumeste fisierul sau directorul
+* _newDir_ - Creeaza un director nou
+* _newFile_ - Creeaza un fisier nou
+
 Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca mai jos:
 
                         +----------------------+
@@ -78,14 +85,10 @@ Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca 
 
 2. Pe partea ce Cerere si Raspuns, este necesar sa respectam formatul Header-ului mentionat si in randurile de mai sus, anume cel cu Request/Response Code, pe 1 Byte. Pentru un moment, o prima idee ar fi sa facem o clasa care sa contina fiecare dintre atributele din Header. Atunci cand vrem sa trimitem un mesaj, vom fi nevoiti sa codificam mesajul in binar si sa il stocam intr-o astfel de clasa. Iar in cazul in care ne dorim sa obtinem un raspuns, doar va trebui sa il decodificam din binar in string.
 
-3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara.
- 
-In aplicatia Server ne propunem sa suportam urmatoarele operatii cu fisierele:
-* _ls_ - Listeaza fisierele din directorul curent
-* _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
-* _rename_ - Redenumeste fisierul sau directorul
-* _newDir_ - Creeaza un director nou
-* _newFile_ - Creeaza un fisier nou
+3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cateva dintre cheile pe care ni le-am propus spre a le include intr-un astfel de fisier JSON sunt:
+-Confirmable - pentru ambele tipuri de comunicare
+-Status - in cazul in care este 
+-Data - raspunsul pe care il va primi clientul dupa ce ii da server-ului sa execute o comanda
 
 4. Pe partea de UDP, folosim modulul socket, iar cu ajutorul lui stabilim conexiunea dintre client si server si realizam comunicarea. Totusi, pe langa cele doua module mentionate, folosim si threading-ul, tocmai pentru a putea realiza alte operatii in timp ce asteptam alte operatii (de exemplu, cand pornim server-ul, sa il si putem opri).
 
