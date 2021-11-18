@@ -65,8 +65,8 @@ In aplicatia noastra ne propunem sa suportam urmatoarele operatii:
 * _ls_ - Listeaza fisierele din directorul curent
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
 * _rename_ - Redenumeste fisierul sau directorul
-* _newDir_ - Creeaza un director nou
-* _newFile_ - Creeaza un fier nou
+* _newDir_ - Creaza un director nou
+* _newFile_ - Creaza un fier nou
 
 # **Bibliografie**
 
