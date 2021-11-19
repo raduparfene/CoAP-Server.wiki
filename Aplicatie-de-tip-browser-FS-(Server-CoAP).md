@@ -63,7 +63,6 @@ Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gaz
 In aplicatia Server ne propunem sa suportam urmatoarele operatii cu fisierele:
 * _ls_ - Listeaza fisierele din directorul curent
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
-* _rename_ - Redenumeste fisierul sau directorul
 * _newDir_ - Creeaza un director nou
 * _newFile_ - Creeaza un fisier nou
 
