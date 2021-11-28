@@ -88,9 +88,9 @@ Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca 
 
 3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cheile pe care le includem in JSON sunt:
 
--'cmd': comanda propriu-zisa (ls, cwd, chdir, newDir, newFile);
+- cmd: comanda propriu-zisa (ls, cwd, chdir, newDir, newFile);
 
--'data': return-ul comenzii
+- data: return-ul comenzii
 
 4. Pe partea de UDP, folosim modulul socket, iar cu ajutorul lui stabilim conexiunea intre client si server, si comunicarea. Totusi, pe langa cele doua module mentionate, folosim si threading-ul, tocmai pentru a putea realiza alte operatii in timp ce asteptam alte operatii (de exemplu, cand pornim server-ul, sa il si putem opri).
 
