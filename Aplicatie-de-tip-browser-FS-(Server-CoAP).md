@@ -82,19 +82,17 @@ Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca 
                         |          UDP         |
                         +----------------------+
 
-1. Aplicatia propriu-zisa o vom implementa utiziland modulul tkinter din Python. El ne ofera posibilitatea de a crea o interfata grafica in mod rapid si eficient. Cateva dintre widget-urile pe care planuim sa le utilizam sunt: butoanele, ferestrele de tip textbox si combobox-urile.
+1. Aplicatia propriu-zisa o vom implementa utiziland modulul tkinter din Python. El ne ofera posibilitatea de a crea o interfata grafica in mod rapid si eficient. Cateva dintre widget-urile pe care planuim sa le utilizam sunt: butoanele, ferestrele de tip textbox si messagebox.
 
-2. Pe partea ce Cerere si Raspuns, este necesar sa respectam formatul Header-ului mentionat si in randurile de mai sus, anume cel cu Request/Response Code, pe 1 Byte. Pentru un moment, o prima idee ar fi sa facem o clasa care sa contina fiecare dintre atributele din Header. Atunci cand vrem sa trimitem un mesaj, vom fi nevoiti sa codificam mesajul in binar si sa il stocam intr-o astfel de clasa. Iar in cazul in care ne dorim sa obtinem un raspuns, doar va trebui sa il decodificam din binar in string.
+2. Pe partea ce Cerere si Raspuns, este necesar sa respectam formatul Header-ului mentionat in randurile de mai sus, anume cel cu Request/Response Code, pe 1 Byte. Pentru un moment, o prima idee ar fi sa facem o clasa care sa contina fiecare dintre atributele din Header. Atunci cand vrem sa trimitem un mesaj, vom fi nevoiti sa codificam mesajul in binar si sa il stocam intr-o astfel de clasa. Iar in cazul in care ne dorim sa obtinem un raspuns, doar va trebui sa il decodificam din binar in string.
 
-3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cateva dintre cheile pe care ni le-am propus spre a le include intr-un astfel de fisier JSON sunt:
+3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cheile pe care le includem in JSON sunt:
 
--Confirmable - pentru ambele tipuri de comunicare
+-'cmd': comanda propriu-zisa (ls, cwd, chdir, newDir, newFile);
 
--Status - in cazul in care este 
+-'data': return-ul comenzii
 
--Data - raspunsul pe care il va primi clientul dupa ce ii da server-ului sa execute o comanda
-
-4. Pe partea de UDP, folosim modulul socket, iar cu ajutorul lui stabilim conexiunea dintre client si server si realizam comunicarea. Totusi, pe langa cele doua module mentionate, folosim si threading-ul, tocmai pentru a putea realiza alte operatii in timp ce asteptam alte operatii (de exemplu, cand pornim server-ul, sa il si putem opri).
+4. Pe partea de UDP, folosim modulul socket, iar cu ajutorul lui stabilim conexiunea intre client si server, si comunicarea. Totusi, pe langa cele doua module mentionate, folosim si threading-ul, tocmai pentru a putea realiza alte operatii in timp ce asteptam alte operatii (de exemplu, cand pornim server-ul, sa il si putem opri).
 
 # **Bibliografie**
 
