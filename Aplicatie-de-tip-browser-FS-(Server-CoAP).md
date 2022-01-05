@@ -67,6 +67,7 @@ In aplicatia Server ne propunem sa suportam urmatoarele operatii cu fisierele:
 * _newDir_ - Creeaza un director nou
 * _newFile_ - Creeaza un fisier nou
 * _ls_ - Listeaza fisierele din directorul curent
+* _rename_ - Redenumeste un fisier existent
 
 Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca mai jos:
 
@@ -88,7 +89,7 @@ Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca 
 
 3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cheile pe care le includem in JSON sunt:
 
-- cmd: comanda propriu-zisa (ls, cwd, chdir, newDir, newFile);
+- cmd: comanda propriu-zisa (ls, cwd, chdir, newDir, newFile, rename);
 
 - data: return-ul comenzii
 
