@@ -15,7 +15,7 @@ Functioneaza pe cele mai multe device-uri care suporta UDP.
 - Capabilitati proxy si cache
 
 # **Functionalitate CoAP**
-Similar lui HTTP pentru dispozitive restrictionate, permit echipamentelor (senzori, actuatori, switch-uri etc.) sa comunice pe IoT (Internet of Things). Aceste echipamente sunt controlate prin transmiterea datelor ca parte din sistem. Fiind asemanator cu Hypertext Transfer Protocol (HTTP), CoAP se bazeaza pe modelul REST. Acest model permite serverelor sa faca resurse disponibile sub o adresa URL, iar clientii acceseaza aceste resurse flosind metode precum GET, PUT, POST si DELETE.  
+Similar lui HTTP pentru dispozitive restrictionate, permit echipamentelor (senzori, actuatori, switch-uri etc.) sa comunice pe IoT (Internet of Things). Aceste echipamente sunt controlate prin transmiterea datelor ca parte din sistem. Fiind asemanator cu Hypertext Transfer Protocol (HTTP), CoAP se bazeaza pe modelul REST. Acest model permite serverelor sa faca resurse disponibile sub o adresa URL, iar clientii acceseaza aceste resurse folosind metode precum GET, PUT, POST, DELETE si RENAME.  
 
 Caracteristicile CoAP permit dispozitivelor precum satelitii orbitanti sa functioneze in mod fiabil de la distante considerabil de mari si sa-si mentina comunicarea la distanta. CoAP dispune de retele cu miliarde de noduri.
 
@@ -60,14 +60,54 @@ Desi exista metode pentru securitate, in practica aceste prevederi nu sunt imple
 # **CoAP Server**
 Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gazduieste (host) sau gestioneaza resursele (fisiere, lumina, foldere, alarme, stari). Fiecarei resurse ii sunt furnizate un punct final unic de adresa CoAP si un API definit, asa incat clientii CoAP sa poata interactiona cu acele resurse.
 
-# **Implementare FS**
-In aplicatia Server ne propunem sa suportam urmatoarele operatii cu fisierele:
-* _chdir_ - Schimba locatia fisierelor
+# **Clase si Coduri folosite**
+            Client's Request Messages
+            | 0.00 | Null message - ("", "")
+            | 0.01 | Get - ['cwd', 'ls']
+            | 0.02 | Post - ['newDir', 'newFile', 'chdir']
+            | 0.03 | Put - 'move'
+            | 0.04 | Delete - 'delete'
+
+            Server's Response Messages
+            | 2.00 | Client Sent Message (Null message)
+            | 2.01 | Created new folder, new document or returned change of directory
+            | 2.02 | Deleted folder or document
+            | 2.04 | Changed location of folder or document 
+            | 2.05 | Content - used for ['cwd', 'ls'] commands. Returns Current Work Directory or Lists of Files and Documents
+            
+            Error Messages
+            | 4.00 | Bad Request - If the server version or token length are not respected
+            | 4.03 | Forbidden - ACCESS DENIED BY SERVER, in case Client tries to Write/Delete from Server's entire Computer
+            | 4.05 | Method Not Allowed - for commands not in the list or not working or incomplete
+            | 4.06 | Not Acceptable - mostly used for methods that don't respect CoAP Header format AND their commands
+            | 5.01 | Not Implemented - in case the method Server needs to use CWD but returns nothing -> marks it as Not Implemented
+
+# **Implementare File System**
+In aplicatia Server am realizat cu succes operatiile urmatoare:
+
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
-* _newDir_ - Creeaza un director nou
-* _newFile_ - Creeaza un fisier nou
-* _ls_ - Listeaza fisierele din directorul curent
-* _rename_ - Redenumeste un fisier existent
+get_current_work_directory()
+
+* _ls_ - Listeaza fisierele din directorul curent ales
+list_files_and_directories()
+
+* _newDir_ - Creeaza un director nou in directorul de lucru curent
+new_directory(directory)
+
+* _newFile_ - Creeaza un fisier nou in directorul de lucru curent
+new_file(file)
+
+* _chdir_ - Schimba locatia lucrului cu fisierele
+set_path(new_path)
+
+* _move_ - Muta fisiere/documente. PRIMUL PARAMETRU E LOCATIA COMPLETA C:/Users/Project (daca asta e directorul de lucru), al doilea este numele fisierului/documentului
+move(path, target)
+
+* _rename_ - Redenumeste un fisier/document existent. Locatia trebuie stabilita dinainte, iar fisierul TREBUIE sa fie existent in directorul de lucru.
+rename(old_name, new_name)
+
+* _delete_ - Redenumeste un fisier existent. Trebuie dat numele fisierului. Locatia trebuie stabilita dinainte cu cwd.
+delete(target)
 
 Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca mai jos:
 
@@ -85,13 +125,19 @@ Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca 
 
 1. Aplicatia propriu-zisa o vom implementa utiziland modulul tkinter din Python. El ne ofera posibilitatea de a crea o interfata grafica in mod rapid si eficient. Cateva dintre widget-urile pe care planuim sa le utilizam sunt: butoanele, ferestrele de tip textbox si messagebox.
 
-2. Pe partea ce Cerere si Raspuns, este necesar sa respectam formatul Header-ului mentionat in randurile de mai sus, anume cel cu Request/Response Code, pe 1 Byte. Pentru un moment, o prima idee ar fi sa facem o clasa care sa contina fiecare dintre atributele din Header. Atunci cand vrem sa trimitem un mesaj, vom fi nevoiti sa codificam mesajul in binar si sa il stocam intr-o astfel de clasa. Iar in cazul in care ne dorim sa obtinem un raspuns, doar va trebui sa il decodificam din binar in string.
+2. Pe partea ce Cerere si Raspuns, este necesar sa respectam formatul Header-ului mentionat in randurile de mai sus, anume cel cu Request/Response Code, pe 1 Byte. Pentru un moment, o prima idee ar fi sa facem o clasa care sa contina fiecare dintre atributele din Header. Atunci cand vrem sa trimitem un mesaj, vom fi nevoiti sa codificam mesajul in binar si sa il stocam intr-o astfel de clasa. Iar in cazul in care ne dorim sa obtinem un raspuns, doar va trebui sa il decodificam din binar in string, utilizand JSON si modulul struct din Python.
 
 3. Pentru mesaje, vom folosi JSON (el serializeaza datele structurate). Cu ajutorul acestui format, se vor trimite cereri catre server prin campul de Date din JSON, iar server-ul le va prelua si le va prelucra, urmand la randul lui sa trimita si el un raspuns clientului, intr-o maniera similara. Cheile pe care le includem in JSON sunt:
 
-- cmd: comanda propriu-zisa (ls, cwd, chdir, newDir, newFile, rename);
+- command: comanda propriu-zisa
 
-- data: return-ul comenzii
+- response: return-ul comenzii
+
+Iar cele pe care le primim sunt:
+
+- command: comanda propriu-zisa
+
+- parameters: parametrii comenzii
 
 4. Pe partea de UDP, folosim modulul socket, iar cu ajutorul lui stabilim conexiunea intre client si server, si comunicarea. Totusi, pe langa cele doua module mentionate, folosim si threading-ul, tocmai pentru a putea realiza alte operatii in timp ce asteptam alte operatii (de exemplu, cand pornim server-ul, sa il si putem opri).
 
@@ -106,3 +152,29 @@ https://en.wikipedia.org/wiki/Constrained_Application_Protocol
 https://radiocrafts.com/technologies/coap-constrained-application-protocol/
 
 https://datatracker.ietf.org/doc/html/rfc7252
+
+https://www.youtube.com/watch?v=y49OUKBCEek&ab_channel=AshaTutorials
+
+https://www.youtube.com/watch?v=-dErxklW4_4&ab_channel=seanwasereytbe
+
+https://pythontic.com/modules/socket/udp-client-server-example
+
+https://docs.python.org/3/library/tkinter.html
+
+https://docs.python.org/3/library/socket.html
+
+https://docs.python.org/3/library/os.html
+
+https://www.geeksforgeeks.org/how-to-use-thread-in-tkinter-python/
+
+https://github.com/nicolaebotezatu/RC-P/blob/main/Non-blocking%20UDP%20peers/udp_peer.py
+
+https://levelup.gitconnected.com/method-types-in-python-2c95d46281cd
+
+https://www.pythonprogramming.in/how-to-access-both-cls-and-self-in-a-method-in-python.html
+
+https://stackoverflow.com/questions/111155/how-do-i-handle-the-window-close-event-in-tkinter
+
+https://thispointer.com/how-to-create-a-directory-in-python/
+
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
