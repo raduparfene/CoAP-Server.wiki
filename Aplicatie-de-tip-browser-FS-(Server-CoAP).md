@@ -86,27 +86,35 @@ Un server CoAP este un serviciu care ruleaza pe un dispozitiv constrans care gaz
 In aplicatia Server am realizat cu succes operatiile urmatoare:
 
 * _cwd_ - Returneaza un sir care reprezinta directorul de lucru curent
+
 get_current_work_directory()
 
 * _ls_ - Listeaza fisierele din directorul curent ales
+
 list_files_and_directories()
 
 * _newDir_ - Creeaza un director nou in directorul de lucru curent
+
 new_directory(directory)
 
 * _newFile_ - Creeaza un fisier nou in directorul de lucru curent
+
 new_file(file)
 
 * _chdir_ - Schimba locatia lucrului cu fisierele
+
 set_path(new_path)
 
 * _move_ - Muta fisiere/documente. PRIMUL PARAMETRU E LOCATIA COMPLETA C:/Users/Project (daca asta e directorul de lucru), al doilea este numele fisierului/documentului
+
 move(path, target)
 
 * _rename_ - Redenumeste un fisier/document existent. Locatia trebuie stabilita dinainte, iar fisierul TREBUIE sa fie existent in directorul de lucru.
+
 rename(old_name, new_name)
 
 * _delete_ - Redenumeste un fisier existent. Trebuie dat numele fisierului. Locatia trebuie stabilita dinainte cu cwd.
+
 delete(target)
 
 Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca mai jos:
