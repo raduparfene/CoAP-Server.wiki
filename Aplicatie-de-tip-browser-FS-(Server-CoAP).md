@@ -106,7 +106,7 @@ In aplicatia Server am realizat cu succes operatiile urmatoare:
 * _rename_ - Redenumeste un fisier/document existent. Locatia trebuie stabilita dinainte, iar fisierul TREBUIE sa fie existent in directorul de lucru.
 	* rename(old_name, new_name)
 
-* _delete_ - Redenumeste un fisier existent. Trebuie dat numele fisierului. Locatia trebuie stabilita dinainte cu cwd.
+* _delete_ - Sterge un fisier existent. Trebuie dat numele fisierului/folder-ului. Locatia trebuie stabilita dinainte cu cwd.
 	* delete(target)
 
 Pentru a implementa Server-ul, vom cauta sa respectam stratificarea intocmai ca mai jos:
